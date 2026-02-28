@@ -1,0 +1,12 @@
+﻿<Window x:Class="TitanUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Titan V3 - Diagnóstico" Height="250" Width="400">
+    <Grid>
+        <Button Content="Listar Interfaces de Rede (via Rust)" 
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Center" 
+                Width="250" Height="40" 
+                Click="BtnListar_Click"/>
+    </Grid>
+</Window>
