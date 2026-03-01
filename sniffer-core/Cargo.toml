@@ -1,0 +1,12 @@
+[package]
+name    = "sniffer-core"
+version = "0.1.0"
+edition = "2021"
+
+# Compila como DLL com C ABI — necessário para P/Invoke no C#
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# pcap 2.x — abstração segura sobre libpcap/Npcap
+pcap = { version = "2", features = ["capture-stream"] }
