@@ -5,7 +5,7 @@
 //!
 //! Fase 1: ponte FFI validada com dados básicos (sem parsing profundo de IP/TCP).
 
-use pcap::{Capture, Device, Error as PcapError};
+use pcap::{Capture, Error as PcapError};
 use std::ffi::CStr;
 use std::os::raw::c_char;
 use std::sync::atomic::{AtomicBool, Ordering};
