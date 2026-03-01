@@ -6,6 +6,18 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <RootNamespace>TitanUI</RootNamespace>
+    <AssemblyName>TitanUI</AssemblyName>
+    <!-- Copia a sniffer.dll para a pasta de output no build -->
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- System.Threading.Channels está incluído no .NET 8 — sem NuGet extra -->
+    <!-- Copia sniffer.dll para o output se existir na raiz do projecto -->
+    <None Update="sniffer.dll" Condition="Exists('sniffer.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 
 </Project>
