@@ -9,17 +9,23 @@ use std::path::PathBuf;
 
 fn main() {
     // Candidatos para o diretório do Npcap SDK (ordem de prioridade)
+    // HOME do utilizador (ex: C:\Users\Jeremias Marinho)
+    let home = env::var("USERPROFILE").unwrap_or_default();
+
     let candidatos: Vec<PathBuf> = vec![
         // 1. Variável de ambiente definida pelo utilizador
         env::var("NPCAP_SDK_DIR").ok().map(PathBuf::from).unwrap_or_default(),
 
-        // 2. Localização padrão do instalador do Npcap SDK
+        // 2. SDK extraído na pasta do utilizador (caminho desta máquina)
+        PathBuf::from(&home).join("npcap-sdk").join("Lib").join("x64"),
+
+        // 3. Localização padrão do instalador do Npcap SDK
         PathBuf::from(r"C:\Program Files\Npcap\SDK\Lib\x64"),
 
-        // 3. Localização alternativa comum
+        // 4. Localização alternativa comum
         PathBuf::from(r"C:\npcap-sdk\Lib\x64"),
 
-        // 4. Pasta local ao projeto (para CI ou portabilidade)
+        // 5. Pasta local ao projeto (para CI ou portabilidade)
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("npcap-sdk")
             .join("Lib")
